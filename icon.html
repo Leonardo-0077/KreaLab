@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Icon — Krea Lab</title>
+<meta name="description" content="Diseños y figuras impresas en 3D exclusivas de Krea Lab." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --bg-2: #f3f2ec;
+    --bg-3: #ecebe3;
+    --ink: #1a1a1a;
+    --ink-2: #6b6b6b;
+    --ink-3: #9a9a93;
+    --line: #e5e5e0;
+    --line-2: #d8d8d0;
+    
+    --print: #e85d3c;
+    --print-ink: #b8401f;
+    --tech: #3b82f6;
+    --tech-ink: #1d4ed8;
+    --edu: #10b981;
+    --icon: #a855f7;
+    --icon-ink: #7e22ce;
+    
+    /* Configurado específicamente para la página ICON */
+    --accent: var(--icon);
+    --accent-ink: var(--icon-ink);
+    
+    --shadow-sm: 0 1px 2px rgba(20, 18, 12, 0.04), 0 1px 1px rgba(20, 18, 12, 0.02);
+    --shadow-md: 0 6px 18px -8px rgba(20, 18, 12, 0.10), 0 2px 6px -2px rgba(20, 18, 12, 0.06);
+    --shadow-lg: 0 22px 50px -22px rgba(20, 18, 12, 0.18), 0 8px 18px -10px rgba(20, 18, 12, 0.08);
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 18px;
+    --r-xl: 24px;
+    --serif: "DM Serif Display", "Iowan Old Style", Georgia, serif;
+    --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --maxw: 1240px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 16px;
+    line-height: 1.5;
+    font-feature-settings: "ss01", "cv11";
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  ::selection { background: var(--accent); color: white; }
+
+  h1, h2, h3, h4 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin: 0;
+    line-height: 1.05;
+  }
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  .mono { font-family: var(--mono); }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  @media (min-width: 900px) { .wrap { padding: 0 40px; } }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-2);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1;
+    transition: transform .15s ease, box-shadow .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px) scale(0.99); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 8px 18px -8px rgba(20, 20, 20, 0.3);
+  }
+  .btn-primary:hover { filter: brightness(0.92); box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 12px 26px -10px rgba(20, 20, 20, 0.4); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line-2);
+  }
+  .btn-ghost:hover { background: var(--bg-2); border-color: #c8c8bf; }
+  .btn-dark {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-dark:hover { background: #2a2a2a; }
+  .btn-sm { padding: 10px 16px; font-size: 13.5px; }
+
+  /* Etiquetas Icon */
+  .badge-stock { font-family: var(--mono); font-size: 11px; padding: 2px 6px; background: #eef2ff; color: var(--tech-ink); border-radius: 4px; font-weight: 500; }
+  .badge-io { font-family: var(--mono); font-size: 11px; padding: 2px 6px; background: #fdf2f8; color: var(--icon-ink); border-radius: 4px; font-weight: 500; }
+
+  /* ---------- Header ---------- */
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 250, 247, 0.82);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .hdr.scrolled { border-bottom-color: var(--line); }
+  .hdr-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 24px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: conic-gradient(from 210deg at 50% 50%, var(--print) 0 90deg, var(--tech) 90deg 180deg, var(--edu) 180deg 270deg, var(--icon) 270deg 360deg);
+    position: relative;
+    box-shadow: inset 0 0 0 2px var(--bg);
+  }
+  .logo-mark::after {
+    content: "";
+    position: absolute; inset: 7px;
+    background: var(--bg);
+    border-radius: 4px;
+  }
+  .nav { display: none; gap: 6px; align-items: center; }
+  .nav a {
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-2);
+    border-radius: 999px;
+    transition: all .2s ease;
+    display: flex;
+    align-items: center;
+  }
+  .nav a:hover { color: var(--ink); background: var(--bg-2); }
+  .nav a.active { color: #fff; background: var(--accent); }
+  .nav .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+  .hdr-cta { display: flex; align-items: center; gap: 8px; }
+  .hdr-menu { display: inline-flex; }
+  @media (min-width: 900px) {
+    .nav { display: flex; }
+    .hdr-menu { display: none; }
+  }
+
+  .menu-btn {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 56px 0 72px; position: relative; overflow: hidden; }
+  @media (min-width: 900px) { .hero { padding: 80px 0 100px; } }
+  .hero-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 1000px) { .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 64px; } }
+  
+  .hero h1 { font-size: clamp(38px, 6vw, 70px); line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 17px; color: var(--ink-2); max-width: 540px; margin: 0 0 32px; line-height: 1.55; }
+  @media (min-width: 900px) { .hero-sub { font-size: 19px; } }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 6px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-bottom: 24px;
+  }
+  .hero-pill .pulse {
+    position: relative;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.05);
+    display: grid; place-items: center;
+  }
+  .hero-pill .pulse::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4 / 4.4;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    background: linear-gradient(160deg, #fff 0%, #f0eee4 100%);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+  }
+  @media (min-width: 1000px) { .hero-visual { aspect-ratio: 4 / 4.8; } }
+  
+  .photo {
+    position: relative;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, #eee6f4, #ded2e9);
+  }
+  .photo .ph-label {
+    position: absolute; top: 14px; left: 14px;
+    padding: 6px 10px; background: rgba(255,255,255,0.85);
+    border: 1px solid var(--line); border-radius: 999px;
+    font-family: var(--mono); font-size: 11px; color: var(--ink-2);
+  }
+
+  .hero-card {
+    position: absolute; background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-md);
+    font-size: 12.5px; color: var(--ink-2); z-index: 10;
+  }
+  .hero-card strong { color: var(--ink); font-weight: 600; }
+  .hero-card.tl { top: 18px; right: 18px; }
+  .hero-card.bl { left: 18px; bottom: 18px; }
+
+  /* ---------- Section base ---------- */
+  section { padding: 60px 0; }
+  @media (min-width: 900px) { section { padding: 90px 0; } }
+  .section-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; max-width: 720px; }
+  .section-head h2 { font-size: clamp(30px, 4.2vw, 48px); line-height: 1.05; letter-spacing: -0.02em; }
+  .section-head p { color: var(--ink-2); font-size: 17px; margin: 0; max-width: 580px; }
+
+  /* ---------- Materiales / Catálogo ---------- */
+  .mats { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 600px) { .mats { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .mats { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1200px) { .mats { grid-template-columns: repeat(5, 1fr); } }
+  
+  .mat { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; transition: all .2s ease; display: flex; flex-direction: column; }
+  .mat:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: var(--shadow-md); }
+  .mat-photo { aspect-ratio: 4/3; position: relative; background: radial-gradient(circle at 50% 50%, #d3c1de, #9d83bf); }
+  .mat-photo .ph-mark { position: absolute; top: 10px; left: 10px; font-family: var(--mono); font-size: 10px; padding: 3px 6px; background: rgba(255,255,255,0.9); border-radius: 4px; }
+  .mat-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
+  .mat-name { font-family: var(--serif); font-size: 24px; line-height: 1; }
+  .mat-desc { color: var(--ink-2); font-size: 13.5px; line-height: 1.45; min-height: 38px; }
+  .mat-price { margin-top: 6px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--ink-2); }
+  .mat-price strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- CTA Final ---------- */
+  .cta-final { background: var(--ink); color: #fff; border-radius: var(--r-xl); padding: 56px 28px; position: relative; overflow: hidden; }
+  @media (min-width: 800px) { .cta-final { padding: 80px 64px; } }
+  .cta-final h2 { font-size: clamp(38px, 6vw, 70px); line-height: 1; margin-bottom: 14px; }
+  .cta-final h2 em { font-style: italic; color: var(--accent); }
+  .cta-cols { display: grid; gap: 16px; grid-template-columns: 1fr; position: relative; z-index: 1; }
+  @media (min-width: 800px) { .cta-cols { grid-template-columns: 1.2fr 0.9fr 1.1fr; } }
+  .cta-col { border: 1px solid rgba(255,255,255,0.12); border-radius: var(--r-lg); padding: 24px; display: flex; flex-direction: column; gap: 14px; background: rgba(255,255,255,0.02); }
+  .cta-col.highlighted { background: var(--accent); border-color: var(--accent); }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 60px 0 40px; border-top: 1px solid var(--line); margin-top: 80px; }
+  .ft-grid { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .ft-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+  .ft-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .ft-col a { color: var(--ink-2); font-size: 14px; }
+  .ft-col a:hover { color: var(--ink); }
+
+  /* WhatsApp sticky */
+  .wa-sticky {
+    position: fixed; bottom: 20px; right: 20px; width: 58px; height: 58px; border-radius: 50%;
+    background: #25d366; display: grid; place-items: center; box-shadow: 0 12px 32px -8px rgba(37, 211, 102, 0.6); z-index: 60; color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== HEADER UNIVERSAL ============== -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-inner">
+    <a href="landing.html" class="logo">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span>Krea Lab</span>
+    </a>
+    <nav class="nav" aria-label="Navegación de Líneas">
+      <a href="landing.html">INICIO</a>
+      <a href="print.html">PRINT</a>
+      <a href="icon.html" class="active"><span class="dot" style="background:var(--bg)"></span>ICON</a>
+      <a href="tech.html">TECH</a>
+      <a href="https://edu.krealab.com.pe/" target="_blank" rel="noopener">EDU</a>
+    </nav>
+    <div class="hdr-cta">
+      <a href="https://wa.me/51962375279?text=Hola%20Krea%20Lab%2C%20me%20interesa%20un%20producto%20del%20catalogo%20ICON" target="_blank" class="btn btn-primary btn-sm">Cotizar Ahora</a>
+      <button class="menu-btn hdr-menu" aria-label="Menú" id="menuBtn">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-pill" style="border-color: rgba(168,85,247,0.2);">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>Catálogo exclusivo y piezas de diseño coleccionables</span>
+        </div>
+        <h1>Diseños de autor listos para <em>decorar tu espacio de trabajo.</em></h1>
+        <p class="hero-sub">Línea de productos listos para despacho inmediato. Diseños modulares, coleccionables Premium y accesorios de escritorio fabricados con un acabado impecable.</p>
+        <div class="hero-ctas">
+          <a href="tienda-icon.html" class="btn btn-primary">Explorar Catálogo en Stock</a>
+          <a href="https://wa.me/51962375279?text=Hola%20Krea%20Lab%2C%20me%20interesa%20un%20diseno%20personalizado" target="_blank" class="btn btn-ghost">Encargar Pieza Custom</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="photo">
+          <span class="ph-label" style="color:var(--icon-ink);">Línea Icon</span>
+          <div class="hero-card tl"><strong>Ediciones Limitadas</strong><br/>Acabado Ultra-Smooth</div>
+          <div class="hero-card bl"><strong>Krea Lab Original</strong><br/>Cajas de embalaje premium</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogo-icon" style="background: var(--bg-2); border-top: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" style="color:var(--icon-ink);">Catálogo Seleccionado</span>
+        <h2>Productos originales disponibles con entrega inmediata.</h2>
+      </div>
+      <div class="mats">
+        <div class="mat">
+          <div class="mat-photo"><span class="ph-mark">Coleccionables</span></div>
+          <div class="mat-body">
+            <div class="mat-name">Figura Scrooge McDuck v2</div>
+            <div class="mat-desc">Coleccionable de alta densidad con acabados finos y caja especial de la marca "Krea Lab".</div>
+            <div class="mat-price"><span class="badge-io">Stock Limitado</span><strong>S/ 85.00</strong></div>
+          </div>
+        </div>
+        <div class="mat">
+          <div class="mat-photo"><span class="ph-mark">Organizadores</span></div>
+          <div class="mat-body">
+            <div class="mat-name">Maceta Geométrica Hexa</div>
+            <div class="mat-desc">Minimalista y moderna, optimizada para suculentas de interiores con drenaje interno.</div>
+            <div class="mat-price"><span class="badge-stock">Stock: 12 unidades</span><strong>S/ 35.00</strong></div>
+          </div>
+        </div>
+        <div class="mat">
+          <div class="mat-photo"><span class="ph-mark">Soportes</span></div>
+          <div class="mat-body">
+            <div class="mat-name">Soporte Elevador Laptop</div>
+            <div class="mat-desc">Estructura ergonómica rígida en filamento compuesto, previene el calentamiento del equipo.</div>
+            <div class="mat-price"><span class="badge-stock">Stock: 4 unidades</span><strong>S/ 49.00</strong></div>
+          </div>
+        </div>
+        <div class="mat">
+          <div class="mat-photo"><span class="ph-mark">Lámparas</span></div>
+          <div class="mat-body">
+            <div class="mat-name">Pantalla de Lámpara Wave</div>
+            <div class="mat-desc">Diseño paramétrico complejo que difumina la luz LED de manera uniforme y relajante.</div>
+            <div class="mat-price"><span class="badge-io">Bajo Pedido (48h)</span><strong>S/ 75.00</strong></div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="tienda-icon.html" class="btn btn-dark">Ver todos los productos en la Tienda →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============== ENLACES DE CONTACTO UNIFICADOS ============== -->
+<section id="contacto" style="border-top:1px solid var(--line); background: var(--bg);">
+  <div class="wrap">
+    <div class="cta-final">
+      <span class="eyebrow" style="color: rgba(255,255,255,0.6); display:block; margin-bottom:18px;">Canales de Comunicación</span>
+      <h2>¿Tienes un proyecto en mente?<br/><em>Hablemos.</em></h2>
+      <p>Estamos en Surco, Lima. Evaluamos tus requerimientos técnicos en un tiempo récord y con absoluta confidencialidad.</p>
+
+      <div class="cta-cols">
+        <a href="https://wa.me/51962375279" target="_blank" class="cta-col highlighted">
+          <span class="eyebrow" style="color:rgba(255,255,255,0.8);">WhatsApp Express</span>
+          <h4 style="font-family:var(--sans); font-weight:600; font-size:24px;">+51 962 375 279</h4>
+          <span style="font-size:13px; opacity:0.9;">Atención comercial inmediata</span>
+        </a>
+
+        <a href="mailto:contacto@krealab.com" class="cta-col">
+          <span class="eyebrow">Correo Corporativo</span>
+          <h4 style="font-size:22px;">contacto@krealab.com</h4>
+          <span style="font-size:13px; color:var(--ink-3);">Planos y requerimientos pesados</span>
+        </a>
+
+        <div class="cta-col">
+          <span class="eyebrow">Sede Operativa</span>
+          <h4 style="font-size:22px;"> Santiago de Surco</h4>
+          <span style="font-size:13px; color:var(--ink-3);">Santiago de Surco, Lima, Perú</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER COMPARTIDO ============== -->
+<footer>
+  <div class="wrap ft-grid">
+    <div class="ft-col">
+      <div class="logo" style="margin-bottom:14px;">
+        <span class="logo-mark"></span>
+        <span>Krea Lab</span>
+      </div>
+      <p style="color:var(--ink-2); font-size:14px; margin:0 0 18px;">Tecnología y manufactura aditiva avanzada bajo demanda en Lima.</p>
+    </div>
+    <div class="ft-col">
+      <h5>Nuestras Líneas</h5>
+      <ul>
+        <li><a href="print.html">PRINT · Manufactura de Piezas</a></li>
+        <li><a href="icon.html">ICON · Productos de Diseño</a></li>
+        <li><a href="tech.html">TECH · Soluciones Empresariales</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Términos del Servicio</a></li>
+        <li><a href="#">Libro de Reclamaciones</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="mailto:contacto@krealab.com">contacto@krealab.com</a></li>
+        <li><span style="color:var(--ink-2)">Surco, Lima</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div style="margin-top:40px; padding-top:20px; border-top:1px solid var(--line); font-family:var(--mono); font-size:12px; color:var(--ink-3); text-align:center;">
+      © 2026 Krea Lab · Todos los derechos reservados.
+    </div>
+  </div>
+</footer>
+
+<!-- Botón Flotante de WhatsApp -->
+<a href="https://wa.me/51962375279" target="_blank" class="wa-sticky" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+    <path d="M14 2.5C7.7 2.5 2.5 7.7 2.5 14c0 2 .5 3.9 1.5 5.6L2.5 25.5l6-1.5c1.6.9 3.5 1.4 5.5 1.4 6.3 0 11.5-5.2 11.5-11.5S20.3 2.5 14 2.5zm6.4 16.4c-.3.8-1.7 1.5-2.3 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.4-1.5-5.6-4.9-5.7-5.1-.2-.2-1.4-1.9-1.4-3.7s.9-2.6 1.3-3c.3-.3.8-.4 1-.4h.7c.2 0 .5 0 .8.6.3.7 1 2.4 1.1 2.6.1.2.1.4 0 .7-.1.2-.2.4-.4.6-.2.2-.4.5-.6.6-.2.2-.4.4-.2.7.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.5-.3.8-.2.3.1 1.9.9 2.3 1 .3.2.5.2.6.4.1.2.1 1-.2 1.7z" fill="currentColor"/>
+  </svg>
+</a>
+
+<!-- ============== JAVASCRIPT ============== -->
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    // Animación simple del header en scroll
+    const hdr = document.getElementById('hdr');
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+    
+    // Menú móvil
+    const menuBtn = document.getElementById("menuBtn");
+    if (menuBtn) {
+      menuBtn.addEventListener("click", () => {
+        const nav = document.querySelector(".nav");
+        if (!nav) return;
+        const open = nav.style.display === "flex";
+        if (open) {
+          nav.style.display = "";
+        } else {
+          nav.style.display = "flex";
+          nav.style.position = "absolute";
+          nav.style.top = "68px";
+          nav.style.right = "16px";
+          nav.style.background = "#fff";
+          nav.style.border = "1px solid var(--line)";
+          nav.style.borderRadius = "14px";
+          nav.style.padding = "10px";
+          nav.style.flexDirection = "column";
+          nav.style.alignItems = "flex-start";
+          nav.style.boxShadow = "var(--shadow-md)";
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
